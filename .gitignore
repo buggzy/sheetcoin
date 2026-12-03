@@ -1,0 +1,17 @@
+# Track only the project's own files; everything else is ignored by default.
+/*
+!/.github/
+!/.gitignore
+!/README.md
+!/contracts/
+!/hardhat.config.js
+!/index.html
+!/package.json
+!/package-lock.json
+!/scripts/
+!/styles.css
+!/vendor/
+
+# Generated Solidity (produced by the translator) is not committed.
+/contracts/*.sol
+__pycache__/

@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: MIT
+solx 0.1 for evm 0.8.24
+
+token Sheetcoin(initialHolder: address, notifier: address)
+{
+    identity "SHEETCOIN" as "SHT" with 18 decimals
+    supply fixed 1_000_000_000 tokens -> initialHolder
+
+    reject initialHolder == zero with InvalidReceiver
+
+    approvals {
+        reject spender == zero with InvalidSpender
+        emit Approval(notifier) after approve and finite spend
+        infinite allowance is uint256.max
+        spend allowance[from][caller]
+            else InsufficientAllowance(available, required)
+    }
+
+    transfers {
+        reject from == zero with InvalidSender
+        reject to == zero with InvalidReceiver
+
+        debit balanceOf[from]
+            else InsufficientBalance(available, required)
+        emit Transfer after finite debit
+    }
+}
