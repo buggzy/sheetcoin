@@ -79,6 +79,42 @@ button:hover {
   font-size: 0.92rem;
 }
 
+.deployment {
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.deployment dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.6rem 1.5rem;
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+}
+
+.deployment dt {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.deployment dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.deployment a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.deployment a:hover code {
+  color: var(--accent);
+}
+
 .source-panel {
   overflow: hidden;
   background: var(--panel);
